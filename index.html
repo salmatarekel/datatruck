@@ -1,0 +1,942 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DATA Trucks GmbH — An- & Verkauf von Nutzfahrzeugen</title>
+<meta name="description" content="DATA Trucks GmbH — Ihr Partner für geprüfte Nutzfahrzeuge. An- und Verkauf von LKW über 7,5 t, Kippern, Kühlkoffern und mehr.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Saira+Condensed:wght@500;600;700;800&family=Archivo:wght@400;500;600;700;800;900&family=Archivo+Expanded:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --black:#0a0b0d;
+  --panel:#111316;
+  --panel-2:#16191d;
+  --line:#23272d;
+  --steel:#8b9bb5;
+  --steel-bright:#a9bcd9;
+  --steel-deep:#5d6f8c;
+  --olive:#88a14e;
+  --olive-bright:#a6c466;
+  --white:#f4f6f8;
+  --grey:#9aa3ad;
+  --grey-dim:#646b73;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  font-family:'Archivo',sans-serif;
+  background:var(--black);
+  color:var(--white);
+  overflow-x:hidden;
+  -webkit-font-smoothing:antialiased;
+}
+::selection{background:var(--olive);color:#0a0b0d}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%}
+
+/* ============ DECOR / ATMOSPHERE ============ */
+.grain{
+  position:fixed;inset:0;z-index:1;pointer-events:none;opacity:.04;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+.section-tag{
+  font-family:'Saira Condensed',sans-serif;
+  font-weight:700;letter-spacing:.32em;text-transform:uppercase;
+  font-size:.78rem;color:var(--olive-bright);
+  display:inline-flex;align-items:center;gap:.6rem;
+}
+.section-tag::before{content:"";width:34px;height:2px;background:var(--olive)}
+
+/* ============ HEADER ============ */
+header{
+  position:fixed;top:0;left:0;right:0;z-index:100;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:1.1rem clamp(1.2rem,5vw,4rem);
+  transition:.4s cubic-bezier(.2,.8,.2,1);
+  border-bottom:1px solid transparent;
+}
+header.scrolled{
+  background:rgba(10,11,13,.82);
+  backdrop-filter:blur(18px);
+  border-bottom:1px solid var(--line);
+  padding-top:.75rem;padding-bottom:.75rem;
+}
+.logo{display:flex;align-items:center;gap:.85rem;z-index:101}
+.logo-mark{
+  width:42px;height:42px;position:relative;flex-shrink:0;
+}
+.logo-mark svg{width:100%;height:100%;display:block}
+.logo-txt{display:flex;flex-direction:column;line-height:1}
+.logo-txt b{
+  font-family:'Archivo Expanded','Archivo',sans-serif;
+  font-weight:800;font-size:1.12rem;letter-spacing:.02em;
+}
+.logo-txt b span{color:var(--steel-bright)}
+.logo-txt small{
+  font-family:'Saira Condensed',sans-serif;
+  font-size:.62rem;letter-spacing:.22em;text-transform:uppercase;
+  color:var(--olive-bright);margin-top:3px;
+}
+nav{display:flex;align-items:center;gap:2.4rem}
+.nav-links{display:flex;gap:2rem;list-style:none}
+.nav-links a{
+  font-family:'Saira Condensed',sans-serif;font-weight:600;
+  font-size:1rem;letter-spacing:.08em;text-transform:uppercase;
+  color:var(--grey);position:relative;padding:.3rem 0;transition:.3s;
+}
+.nav-links a::after{
+  content:"";position:absolute;left:0;bottom:-2px;width:0;height:2px;
+  background:var(--olive);transition:.3s;
+}
+.nav-links a:hover{color:var(--white)}
+.nav-links a:hover::after{width:100%}
+.nav-cta{
+  font-family:'Saira Condensed',sans-serif;font-weight:700;
+  font-size:.95rem;letter-spacing:.1em;text-transform:uppercase;
+  padding:.7rem 1.4rem;border:1px solid var(--steel-deep);
+  border-radius:2px;color:var(--white);transition:.35s;
+  display:flex;align-items:center;gap:.5rem;
+}
+.nav-cta:hover{background:var(--olive);border-color:var(--olive);color:#0a0b0d}
+.translate-pill{
+  display:flex;align-items:center;gap:.4rem;font-family:'Saira Condensed',sans-serif;
+  font-weight:600;font-size:.85rem;letter-spacing:.06em;color:var(--grey-dim);
+  border:1px solid var(--line);border-radius:2px;padding:.5rem .7rem;cursor:pointer;transition:.3s;
+}
+.translate-pill:hover{color:var(--steel-bright);border-color:var(--steel-deep)}
+.burger{display:none;flex-direction:column;gap:5px;cursor:pointer;z-index:101;background:none;border:0;padding:6px}
+.burger span{width:26px;height:2px;background:var(--white);transition:.3s;display:block}
+
+/* ============ HERO ============ */
+.hero{
+  position:relative;min-height:92vh;display:flex;align-items:center;
+  padding:9rem clamp(1.2rem,5vw,4rem) 5rem;
+  overflow:hidden;
+}
+.hero-bg{position:absolute;inset:0;z-index:0}
+.hero-bg svg{width:100%;height:100%;display:block}
+.hero-bg::after{
+  content:"";position:absolute;inset:0;
+  background:
+    linear-gradient(105deg, rgba(10,11,13,.97) 0%, rgba(10,11,13,.72) 42%, rgba(10,11,13,.35) 75%, rgba(10,11,13,.6) 100%),
+    radial-gradient(circle at 78% 30%, rgba(139,155,181,.18), transparent 55%);
+}
+.hero-grid{
+  position:absolute;inset:0;z-index:1;pointer-events:none;opacity:.5;
+  background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);
+  background-size:64px 64px;
+  mask-image:radial-gradient(circle at 30% 50%,#000 0%,transparent 70%);
+}
+.hero-inner{position:relative;z-index:3;max-width:920px}
+.hero .section-tag{opacity:0;animation:rise .8s .2s forwards}
+.hero h1{
+  font-family:'Archivo Expanded','Archivo',sans-serif;
+  font-weight:800;line-height:.95;letter-spacing:-.02em;
+  font-size:clamp(2.8rem,8vw,6.4rem);margin:1.4rem 0 1.6rem;
+  text-transform:uppercase;
+}
+.hero h1 .l1{display:block;opacity:0;animation:rise .9s .35s forwards}
+.hero h1 .l2{display:block;color:transparent;-webkit-text-stroke:1.5px var(--steel-bright);opacity:0;animation:rise .9s .5s forwards}
+.hero h1 .l3{display:block;opacity:0;animation:rise .9s .65s forwards}
+.hero h1 .l3 em{font-style:normal;color:var(--olive-bright)}
+.hero p.lead{
+  font-size:clamp(1.05rem,1.6vw,1.3rem);color:var(--grey);
+  max-width:560px;line-height:1.6;margin-bottom:2.4rem;
+  opacity:0;animation:rise .9s .8s forwards;
+}
+.hero-actions{display:flex;gap:1rem;flex-wrap:wrap;opacity:0;animation:rise .9s .95s forwards}
+.btn{
+  font-family:'Saira Condensed',sans-serif;font-weight:700;
+  font-size:1.05rem;letter-spacing:.08em;text-transform:uppercase;
+  padding:1.05rem 2.1rem;border-radius:2px;cursor:pointer;transition:.35s;
+  display:inline-flex;align-items:center;gap:.7rem;border:1px solid transparent;
+}
+.btn-primary{background:var(--olive);color:#0a0b0d}
+.btn-primary:hover{background:var(--olive-bright);transform:translateY(-3px);box-shadow:0 14px 34px -12px rgba(136,161,78,.6)}
+.btn-ghost{border-color:var(--steel-deep);color:var(--white)}
+.btn-ghost:hover{background:rgba(139,155,181,.12);border-color:var(--steel-bright);transform:translateY(-3px)}
+.btn svg{width:18px;height:18px}
+
+/* ============ FACTS (eigene Sektion) ============ */
+.facts{
+  background:var(--panel);border-top:1px solid var(--line);border-bottom:1px solid var(--line);
+  display:flex;flex-wrap:wrap;
+}
+.facts .stat{
+  flex:1 1 25%;padding:2.4rem clamp(1.2rem,4vw,3rem);
+  border-right:1px solid var(--line);position:relative;overflow:hidden;
+}
+.facts .stat:last-child{border-right:0}
+.facts .stat::before{
+  content:"";position:absolute;left:0;top:0;width:3px;height:0;background:var(--olive);transition:.5s;
+}
+.facts .stat:hover::before{height:100%}
+.facts .num{
+  font-family:'Archivo Expanded','Archivo',sans-serif;font-weight:800;
+  font-size:clamp(2rem,4vw,3rem);color:var(--steel-bright);line-height:1;
+}
+.facts .num em{font-style:normal;color:var(--olive-bright)}
+.facts .lbl{
+  font-family:'Saira Condensed',sans-serif;font-size:.85rem;
+  letter-spacing:.14em;text-transform:uppercase;color:var(--grey-dim);margin-top:.6rem;
+}
+.facts .desc{color:var(--grey);font-size:.88rem;line-height:1.5;margin-top:.5rem}
+
+/* ============ MARQUEE ============ */
+.marquee{
+  background:var(--olive);color:#0a0b0d;overflow:hidden;padding:.8rem 0;
+  border-top:1px solid #0a0b0d;border-bottom:1px solid #0a0b0d;
+}
+.marquee-track{display:flex;gap:3rem;white-space:nowrap;animation:scroll 28s linear infinite;width:max-content}
+.marquee span{
+  font-family:'Saira Condensed',sans-serif;font-weight:700;
+  font-size:1.1rem;letter-spacing:.16em;text-transform:uppercase;
+  display:inline-flex;align-items:center;gap:3rem;
+}
+.marquee span::after{content:"◆";font-size:.7rem;opacity:.6}
+
+/* ============ TRUCKS / OFFERS ============ */
+.section{padding:clamp(4rem,9vw,8rem) clamp(1.2rem,5vw,4rem);position:relative;z-index:2}
+.section-head{
+  display:flex;justify-content:space-between;align-items:flex-end;
+  flex-wrap:wrap;gap:1.5rem;margin-bottom:3.2rem;
+}
+.section-head h2{
+  font-family:'Archivo Expanded','Archivo',sans-serif;font-weight:800;
+  font-size:clamp(2rem,5vw,3.6rem);line-height:1;text-transform:uppercase;letter-spacing:-.01em;
+}
+.section-head h2 em{font-style:normal;color:var(--olive-bright)}
+.section-head .sub{color:var(--grey);max-width:380px;font-size:1.02rem;line-height:1.6}
+
+.truck-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.6rem}
+.truck-card{
+  background:var(--panel);border:1px solid var(--line);border-radius:4px;
+  overflow:hidden;position:relative;transition:.45s cubic-bezier(.2,.8,.2,1);
+  display:flex;flex-direction:column;
+}
+.truck-card:hover{transform:translateY(-8px);border-color:var(--steel-deep);box-shadow:0 24px 50px -20px rgba(0,0,0,.8)}
+.truck-img{position:relative;aspect-ratio:4/3;overflow:hidden;background:#000}
+.truck-img img{width:100%;height:100%;object-fit:cover;transition:.7s;filter:contrast(1.04)}
+.truck-img .tsvg{width:100%;height:100%;display:block;transition:.7s}
+.truck-card:hover .truck-img .tsvg{transform:scale(1.07)}
+.truck-card:hover .truck-img img{transform:scale(1.07)}
+.truck-img::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(17,19,22,.9),transparent 45%)}
+.truck-badge{
+  position:absolute;top:1rem;left:1rem;z-index:2;
+  font-family:'Saira Condensed',sans-serif;font-weight:700;font-size:.74rem;
+  letter-spacing:.12em;text-transform:uppercase;
+  background:rgba(10,11,13,.78);backdrop-filter:blur(6px);
+  border:1px solid var(--steel-deep);color:var(--steel-bright);
+  padding:.4rem .75rem;border-radius:2px;
+}
+.truck-badge.live{border-color:var(--olive);color:var(--olive-bright)}
+.truck-badge.live::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--olive-bright);margin-right:.5rem;animation:pulse 1.8s infinite}
+.truck-body{padding:1.5rem;display:flex;flex-direction:column;flex:1}
+.truck-brand{
+  font-family:'Saira Condensed',sans-serif;font-size:.8rem;letter-spacing:.16em;
+  text-transform:uppercase;color:var(--grey-dim);margin-bottom:.4rem;
+}
+.truck-card h3{
+  font-family:'Archivo',sans-serif;font-weight:700;font-size:1.18rem;
+  line-height:1.2;margin-bottom:1.1rem;min-height:2.8em;
+}
+.truck-specs{
+  display:grid;grid-template-columns:1fr 1fr;gap:.6rem 1rem;
+  padding:1.1rem 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);
+  margin-bottom:1.2rem;
+}
+.spec{display:flex;flex-direction:column;gap:2px}
+.spec .k{font-family:'Saira Condensed',sans-serif;font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;color:var(--grey-dim)}
+.spec .v{font-size:.95rem;font-weight:600;color:var(--white)}
+.truck-foot{display:flex;align-items:flex-end;justify-content:space-between;margin-top:auto;gap:1rem}
+.truck-price .p-net{
+  font-family:'Archivo Expanded','Archivo',sans-serif;font-weight:800;
+  font-size:1.5rem;color:var(--white);line-height:1;
+}
+.truck-price .p-label{font-family:'Saira Condensed',sans-serif;font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;color:var(--grey-dim);margin-top:.35rem}
+.truck-price .p-gross{font-size:.82rem;color:var(--grey);margin-top:.2rem}
+.truck-link{
+  width:46px;height:46px;border-radius:2px;border:1px solid var(--steel-deep);
+  display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:.3s;
+}
+.truck-link svg{width:20px;height:20px;stroke:var(--steel-bright);transition:.3s}
+.truck-card:hover .truck-link{background:var(--olive);border-color:var(--olive)}
+.truck-card:hover .truck-link svg{stroke:#0a0b0d;transform:translate(2px,-2px)}
+.offers-cta{text-align:center;margin-top:3.4rem}
+
+/* ============ TRUCK TYPES (erklärt) ============ */
+.types{background:linear-gradient(180deg,var(--black) 0%,var(--panel) 100%);border-top:1px solid var(--line)}
+.types-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1.6rem}
+.type-card{
+  display:grid;grid-template-columns:auto 1fr;gap:1.6rem;align-items:flex-start;
+  background:var(--panel);border:1px solid var(--line);border-radius:4px;
+  padding:2rem;transition:.4s cubic-bezier(.2,.8,.2,1);position:relative;overflow:hidden;
+}
+.type-card::after{
+  content:"";position:absolute;right:-40px;top:-40px;width:140px;height:140px;border-radius:50%;
+  background:radial-gradient(circle,rgba(136,161,78,.1),transparent 70%);opacity:0;transition:.5s;
+}
+.type-card:hover{transform:translateY(-6px);border-color:var(--steel-deep);box-shadow:0 22px 46px -22px rgba(0,0,0,.8)}
+.type-card:hover::after{opacity:1}
+.type-ico{
+  width:74px;height:74px;border-radius:4px;background:var(--panel-2);border:1px solid var(--line);
+  display:flex;align-items:center;justify-content:center;flex-shrink:0;
+}
+.type-ico svg{width:42px;height:42px}
+.type-card h4{
+  font-family:'Saira Condensed',sans-serif;font-weight:700;font-size:1.4rem;
+  letter-spacing:.03em;text-transform:uppercase;margin-bottom:.5rem;
+}
+.type-card h4 span{display:block;font-size:.72rem;letter-spacing:.16em;color:var(--olive-bright);margin-bottom:.3rem;font-weight:600}
+.type-card p{color:var(--grey);font-size:.95rem;line-height:1.6;margin-bottom:.9rem}
+.type-tags{display:flex;flex-wrap:wrap;gap:.5rem}
+.type-tags span{
+  font-family:'Saira Condensed',sans-serif;font-size:.75rem;letter-spacing:.08em;text-transform:uppercase;
+  color:var(--steel-bright);background:rgba(139,155,181,.08);border:1px solid var(--line);
+  padding:.3rem .65rem;border-radius:2px;
+}
+
+/* ============ SYNC / MOBILE.DE ============ */
+.sync{
+  background:linear-gradient(160deg,var(--panel) 0%,var(--black) 100%);
+  border-top:1px solid var(--line);border-bottom:1px solid var(--line);
+}
+.sync-wrap{display:grid;grid-template-columns:1.1fr 1fr;gap:4rem;align-items:center}
+.sync h2{
+  font-family:'Archivo Expanded','Archivo',sans-serif;font-weight:800;
+  font-size:clamp(1.8rem,4vw,3rem);line-height:1.02;text-transform:uppercase;margin:1.3rem 0 1.4rem;
+}
+.sync h2 em{font-style:normal;color:var(--steel-bright)}
+.sync p{color:var(--grey);font-size:1.05rem;line-height:1.7;margin-bottom:1.8rem;max-width:480px}
+.sync-list{list-style:none;display:flex;flex-direction:column;gap:1rem}
+.sync-list li{display:flex;gap:1rem;align-items:flex-start}
+.sync-list .ico{
+  width:34px;height:34px;border-radius:2px;background:rgba(136,161,78,.12);
+  border:1px solid var(--olive);display:flex;align-items:center;justify-content:center;flex-shrink:0;
+}
+.sync-list .ico svg{width:17px;height:17px;stroke:var(--olive-bright)}
+.sync-list b{display:block;font-size:1rem;margin-bottom:.2rem}
+.sync-list span{color:var(--grey);font-size:.92rem;line-height:1.5}
+.sync-visual{
+  background:var(--panel-2);border:1px solid var(--line);border-radius:6px;
+  padding:1.6rem;position:relative;overflow:hidden;
+}
+.sync-visual::before{
+  content:"";position:absolute;top:0;left:0;right:0;height:3px;
+  background:linear-gradient(90deg,var(--steel),var(--olive));
+}
+.sync-row{
+  display:flex;align-items:center;gap:1rem;padding:1rem;border-radius:4px;
+  background:var(--black);border:1px solid var(--line);margin-bottom:.8rem;
+}
+.sync-row .dot{width:9px;height:9px;border-radius:50%;flex-shrink:0}
+.sync-row.ok .dot{background:var(--olive-bright);box-shadow:0 0 12px var(--olive)}
+.sync-row.del .dot{background:#c4533f}
+.sync-row.del{opacity:.5;text-decoration:line-through}
+.sync-row .info{flex:1}
+.sync-row .info b{font-size:.9rem;display:block}
+.sync-row .info small{color:var(--grey-dim);font-size:.78rem;font-family:'Saira Condensed',sans-serif;letter-spacing:.06em}
+.sync-row .tag{font-family:'Saira Condensed',sans-serif;font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;color:var(--olive-bright)}
+.sync-row.del .tag{color:#c4533f}
+.sync-flow{display:flex;align-items:center;justify-content:center;gap:.8rem;margin-top:1.3rem;padding-top:1.3rem;border-top:1px dashed var(--line)}
+.sync-flow .node{font-family:'Saira Condensed',sans-serif;font-weight:700;letter-spacing:.08em;text-transform:uppercase;font-size:.82rem;color:var(--grey)}
+.sync-flow .arrow{flex:1;height:1px;background:linear-gradient(90deg,var(--steel),var(--olive));position:relative}
+.sync-flow .arrow::after{content:"";position:absolute;right:0;top:-3px;width:7px;height:7px;border-top:1px solid var(--olive);border-right:1px solid var(--olive);transform:rotate(45deg)}
+
+/* ============ TRUST / WHY ============ */
+.why-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1.4rem}
+.why-card{
+  padding:2rem 1.6rem;background:var(--panel);border:1px solid var(--line);border-radius:4px;transition:.4s;
+}
+.why-card:hover{border-color:var(--olive);transform:translateY(-5px)}
+.why-card .wn{font-family:'Archivo Expanded','Archivo',sans-serif;font-weight:800;font-size:2.4rem;color:var(--steel-deep);line-height:1;margin-bottom:1rem}
+.why-card h4{font-family:'Saira Condensed',sans-serif;font-weight:700;font-size:1.25rem;letter-spacing:.04em;text-transform:uppercase;margin-bottom:.6rem}
+.why-card p{color:var(--grey);font-size:.92rem;line-height:1.6}
+
+/* ============ CTA BANNER ============ */
+.cta-banner{
+  position:relative;padding:clamp(4rem,8vw,7rem) clamp(1.2rem,5vw,4rem);
+  text-align:center;overflow:hidden;border-top:1px solid var(--line);
+}
+.cta-banner::before{
+  content:"";position:absolute;inset:0;
+  background:radial-gradient(circle at 50% 120%,rgba(136,161,78,.22),transparent 60%);
+}
+.cta-banner h2{
+  position:relative;font-family:'Archivo Expanded','Archivo',sans-serif;font-weight:800;
+  font-size:clamp(2rem,6vw,4.2rem);line-height:1;text-transform:uppercase;margin-bottom:1.4rem;
+}
+.cta-banner h2 em{font-style:normal;color:transparent;-webkit-text-stroke:1.5px var(--olive-bright)}
+.cta-banner p{position:relative;color:var(--grey);font-size:1.1rem;max-width:520px;margin:0 auto 2.4rem;line-height:1.6}
+.cta-banner .hero-actions{justify-content:center;animation:none;opacity:1}
+
+/* ============ FOOTER ============ */
+footer{background:var(--panel);border-top:1px solid var(--line);padding:clamp(3rem,6vw,5rem) clamp(1.2rem,5vw,4rem) 2rem}
+.foot-grid{display:grid;grid-template-columns:1.6fr 1fr 1fr 1.2fr;gap:3rem;padding-bottom:3rem;border-bottom:1px solid var(--line)}
+.foot-brand .logo{margin-bottom:1.3rem}
+.foot-brand p{color:var(--grey);font-size:.95rem;line-height:1.7;max-width:300px}
+.foot-col h5{font-family:'Saira Condensed',sans-serif;font-weight:700;font-size:.95rem;letter-spacing:.16em;text-transform:uppercase;color:var(--steel-bright);margin-bottom:1.2rem}
+.foot-col ul{list-style:none;display:flex;flex-direction:column;gap:.8rem}
+.foot-col a,.foot-col li{color:var(--grey);font-size:.95rem;transition:.3s;display:flex;align-items:center;gap:.6rem}
+.foot-col a:hover{color:var(--olive-bright)}
+.foot-col svg{width:16px;height:16px;stroke:var(--grey-dim);flex-shrink:0}
+.foot-bottom{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem;padding-top:2rem}
+.foot-bottom small{color:var(--grey-dim);font-size:.85rem}
+.foot-bottom .legal{display:flex;gap:1.6rem;flex-wrap:wrap}
+.foot-bottom .legal a{color:var(--grey-dim);font-size:.85rem;transition:.3s}
+.foot-bottom .legal a:hover{color:var(--white)}
+
+/* ============ ANIMATIONS ============ */
+@keyframes rise{from{opacity:0;transform:translateY(34px)}to{opacity:1;transform:translateY(0)}}
+@keyframes scroll{to{transform:translateX(-50%)}}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.3}}
+.reveal{opacity:0;transform:translateY(40px);transition:.8s cubic-bezier(.2,.8,.2,1)}
+.reveal.in{opacity:1;transform:translateY(0)}
+
+/* ============ RESPONSIVE ============ */
+@media(max-width:980px){
+  .truck-grid{grid-template-columns:1fr 1fr}
+  .truck-grid .truck-card:nth-child(3){display:none}
+  .why-grid{grid-template-columns:1fr 1fr}
+  .sync-wrap{grid-template-columns:1fr;gap:2.5rem}
+  .foot-grid{grid-template-columns:1fr 1fr}
+  .types-grid{grid-template-columns:1fr}
+  .facts .stat{flex:1 1 50%;border-bottom:1px solid var(--line)}
+  .facts .stat:nth-child(2){border-right:0}
+}
+@media(max-width:760px){
+  .nav-links,.nav .nav-cta,.translate-pill{display:none}
+  .burger{display:flex}
+  nav.open .nav-links{
+    display:flex;position:fixed;inset:0;background:rgba(10,11,13,.98);backdrop-filter:blur(20px);
+    flex-direction:column;align-items:center;justify-content:center;gap:2rem;z-index:100;
+  }
+  nav.open .nav-links a{font-size:1.6rem}
+  nav.open .nav-cta{display:flex;margin-top:1rem}
+  nav.open{display:contents}
+  .facts .stat{flex:1 1 50%}
+  .facts .stat:nth-child(2n){border-right:0}
+  .facts .stat:nth-child(-n+2){border-bottom:1px solid var(--line)}
+  .truck-grid{grid-template-columns:1fr}
+  .truck-grid .truck-card:nth-child(3){display:flex}
+  .why-grid{grid-template-columns:1fr}
+  .type-card{grid-template-columns:1fr;gap:1rem}
+  .foot-grid{grid-template-columns:1fr;gap:2.2rem}
+  .foot-bottom{flex-direction:column;align-items:flex-start}
+}
+</style>
+</head>
+<body>
+<div class="grain"></div>
+
+<!-- ============ HEADER ============ -->
+<header id="header">
+  <a href="#top" class="logo">
+    <span class="logo-mark">
+      <svg viewBox="0 0 100 100" fill="none">
+        <defs>
+          <linearGradient id="tri" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#a9bcd9"/><stop offset="1" stop-color="#5d6f8c"/>
+          </linearGradient>
+        </defs>
+        <path d="M50 12 L88 78 L12 78 Z" fill="url(#tri)"/>
+        <path d="M50 30 L72 70 L28 70 Z" fill="#0a0b0d"/>
+        <circle cx="50" cy="58" r="9" fill="#a9bcd9"/>
+        <rect x="14" y="84" width="72" height="6" rx="1" fill="#88a14e"/>
+      </svg>
+    </span>
+    <span class="logo-txt">
+      <b>DATA <span>Trucks</span></b>
+      <small>An- &amp; Verkauf von Nutzfahrzeugen</small>
+    </span>
+  </a>
+  <nav id="nav">
+    <ul class="nav-links">
+      <li><a href="#fahrzeuge">Fahrzeuge</a></li>
+      <li><a href="#typen">Typen</a></li>
+      <li><a href="#ankauf">Ankauf</a></li>
+      <li><a href="#warum">Warum wir</a></li>
+      <li><a href="#kontakt">Kontakt</a></li>
+    </ul>
+    <span class="translate-pill" title="Google Translate (Platzhalter)">
+      <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2a10 10 0 100 20 10 10 0 000-20zM2 12h20M12 2a15 15 0 010 20M12 2a15 15 0 000 20"/></svg>
+      DE
+    </span>
+    <a href="#fahrzeuge" class="nav-cta">
+      Angebote
+      <svg viewBox="0 0 24 24" width="15" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+    </a>
+  </nav>
+  <button class="burger" id="burger" aria-label="Menü"><span></span><span></span><span></span></button>
+</header>
+
+<!-- ============ HERO ============ -->
+<section class="hero" id="top">
+  <div class="hero-bg">
+    <svg viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="hsky" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#1a2230"/><stop offset="1" stop-color="#0a0b0d"/>
+        </linearGradient>
+        <linearGradient id="hcab" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stop-color="#5d6f8c"/><stop offset="1" stop-color="#2a323f"/>
+        </linearGradient>
+      </defs>
+      <rect width="1600" height="900" fill="url(#hsky)"/>
+      <!-- horizon glow -->
+      <ellipse cx="1150" cy="620" rx="700" ry="220" fill="#8b9bb5" opacity="0.08"/>
+      <!-- ground -->
+      <rect y="640" width="1600" height="260" fill="#0c0e11"/>
+      <line x1="0" y1="640" x2="1600" y2="640" stroke="#23272d" stroke-width="2"/>
+      <!-- truck silhouette (semi) -->
+      <g transform="translate(820,250)" opacity="0.95">
+        <!-- trailer -->
+        <rect x="250" y="60" width="430" height="300" rx="8" fill="#16191d" stroke="#2a323f" stroke-width="2"/>
+        <rect x="270" y="80" width="390" height="260" rx="4" fill="#111316"/>
+        <line x1="465" y1="80" x2="465" y2="340" stroke="#23272d" stroke-width="3"/>
+        <!-- cab -->
+        <path d="M40 60 L210 60 Q240 60 240 95 L240 360 L40 360 Z" fill="url(#hcab)"/>
+        <path d="M60 90 L210 90 Q220 90 220 110 L220 175 L60 175 Z" fill="#0a0b0d" opacity="0.85"/>
+        <rect x="60" y="300" width="180" height="60" fill="#0a0b0d" opacity="0.5"/>
+        <!-- olive stripe accent -->
+        <rect x="40" y="250" width="640" height="10" fill="#88a14e"/>
+        <!-- wheels -->
+        <circle cx="120" cy="380" r="46" fill="#0a0b0d" stroke="#2a323f" stroke-width="6"/><circle cx="120" cy="380" r="18" fill="#16191d"/>
+        <circle cx="360" cy="380" r="46" fill="#0a0b0d" stroke="#2a323f" stroke-width="6"/><circle cx="360" cy="380" r="18" fill="#16191d"/>
+        <circle cx="470" cy="380" r="46" fill="#0a0b0d" stroke="#2a323f" stroke-width="6"/><circle cx="470" cy="380" r="18" fill="#16191d"/>
+        <circle cx="600" cy="380" r="46" fill="#0a0b0d" stroke="#2a323f" stroke-width="6"/><circle cx="600" cy="380" r="18" fill="#16191d"/>
+        <!-- headlight glow -->
+        <ellipse cx="44" cy="330" rx="30" ry="14" fill="#a9bcd9" opacity="0.5"/>
+      </g>
+    </svg>
+  </div>
+  <div class="hero-grid"></div>
+  <div class="hero-inner">
+    <span class="section-tag">Geprüfte Nutzfahrzeuge · Krefeld</span>
+    <h1>
+      <span class="l1">Nutzfahrzeuge</span>
+      <span class="l2">mit Charakter.</span>
+      <span class="l3">Stärke, die man <em>fährt.</em></span>
+    </h1>
+    <p class="lead">An- und Verkauf geprüfter LKW über 7,5 t, Kipper, Kühlkoffer und Spezialfahrzeuge. Transparent, schnell und mit echtem Know-how aus der Branche.</p>
+    <div class="hero-actions">
+      <a href="#fahrzeuge" class="btn btn-primary">
+        Fahrzeuge ansehen
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </a>
+      <a href="#ankauf" class="btn btn-ghost">LKW verkaufen</a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ MARQUEE ============ -->
+<div class="marquee">
+  <div class="marquee-track">
+    <span>Absetzkipper</span><span>Kühlkoffer</span><span>Getränkewagen</span><span>Müllwagen</span><span>Sattelzug</span><span>Auflieger</span>
+    <span>Absetzkipper</span><span>Kühlkoffer</span><span>Getränkewagen</span><span>Müllwagen</span><span>Sattelzug</span><span>Auflieger</span>
+  </div>
+</div>
+
+<!-- ============ FACTS / ZAHLEN-DATEN-FAKTEN ============ -->
+<section class="facts" id="fakten">
+  <div class="stat reveal">
+    <div class="num" data-count="20" data-suffix="+">0</div>
+    <div class="lbl">Jahre Erfahrung</div>
+    <div class="desc">Im An- &amp; Verkauf von Nutzfahrzeugen.</div>
+  </div>
+  <div class="stat reveal">
+    <div class="num" data-count="500" data-suffix="+">0</div>
+    <div class="lbl">Verkaufte Fahrzeuge</div>
+    <div class="desc">Vom Kipper bis zum Sattelzug.</div>
+  </div>
+  <div class="stat reveal">
+    <div class="num" data-count="48" data-suffix="h">0</div>
+    <div class="lbl">Schnelle Abwicklung</div>
+    <div class="desc">Von Anfrage bis Angebot.</div>
+  </div>
+  <div class="stat reveal">
+    <div class="num">24/<em>7</em></div>
+    <div class="lbl">Live mit mobile.de</div>
+    <div class="desc">Bestand immer aktuell.</div>
+  </div>
+</section>
+
+
+<!-- ============ TRUCKS ============ -->
+<section class="section" id="fahrzeuge">
+  <div class="section-head reveal">
+    <div>
+      <span class="section-tag">Ausgewählte Fahrzeuge</span>
+      <h2 style="margin-top:1.2rem">Aktuelle <em>Highlights</em></h2>
+    </div>
+    <p class="sub">Live synchronisiert aus unserem mobile.de-Bestand. Jedes Fahrzeug geprüft, dokumentiert und sofort verfügbar.</p>
+  </div>
+
+  <div class="truck-grid">
+    <!-- Truck 1 -->
+    <article class="truck-card reveal">
+      <div class="truck-img">
+        <span class="truck-badge live">Live · mobile.de</span>
+        <svg class="tsvg" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+          <defs><linearGradient id="t1bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#222b39"/><stop offset="1" stop-color="#0e1115"/></linearGradient></defs>
+          <rect width="400" height="300" fill="url(#t1bg)"/>
+          <ellipse cx="220" cy="210" rx="190" ry="60" fill="#8b9bb5" opacity="0.07"/>
+          <rect y="225" width="400" height="75" fill="#0b0d10"/>
+          <g transform="translate(40,90)">
+            <rect x="120" y="20" width="200" height="120" rx="6" fill="#1c2129" stroke="#2a323f" stroke-width="2"/>
+            <rect x="132" y="32" width="176" height="96" fill="#13171c"/>
+            <path d="M20 20 L100 20 Q120 20 120 45 L120 140 L20 140 Z" fill="#5d6f8c"/>
+            <path d="M34 36 L100 36 L100 78 L34 78 Z" fill="#0a0b0d" opacity="0.8"/>
+            <rect x="20" y="100" width="300" height="6" fill="#88a14e"/>
+            <circle cx="62" cy="148" r="24" fill="#0a0b0d" stroke="#2a323f" stroke-width="4"/><circle cx="62" cy="148" r="9" fill="#1c2129"/>
+            <circle cx="230" cy="148" r="24" fill="#0a0b0d" stroke="#2a323f" stroke-width="4"/><circle cx="230" cy="148" r="9" fill="#1c2129"/>
+            <circle cx="290" cy="148" r="24" fill="#0a0b0d" stroke="#2a323f" stroke-width="4"/><circle cx="290" cy="148" r="9" fill="#1c2129"/>
+            <ellipse cx="22" cy="120" rx="14" ry="7" fill="#a9bcd9" opacity="0.6"/>
+          </g>
+        </svg>
+        <img style="display:none" alt="Mercedes-Benz Actros 2543">
+      </div>
+      <div class="truck-body">
+        <div class="truck-brand">Mercedes-Benz · Getränkewagen</div>
+        <h3>Actros 2543 6x2 Retarder Lenk-Lift 2x AHK</h3>
+        <div class="truck-specs">
+          <div class="spec"><span class="k">Erstzulassung</span><span class="v">12 / 2017</span></div>
+          <div class="spec"><span class="k">Laufleistung</span><span class="v">460.000 km</span></div>
+          <div class="spec"><span class="k">Leistung</span><span class="v">315 kW / 428 PS</span></div>
+          <div class="spec"><span class="k">Zul. Gesamt</span><span class="v">bis 25.000 kg</span></div>
+        </div>
+        <div class="truck-foot">
+          <div class="truck-price">
+            <div class="p-net">30.900 €</div>
+            <div class="p-label">Netto · MwSt. ausweisbar</div>
+            <div class="p-gross">36.771 € brutto</div>
+          </div>
+          <a class="truck-link" href="#" aria-label="Details"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M7 17L17 7M17 7H8M17 7v9"/></svg></a>
+        </div>
+      </div>
+    </article>
+
+    <!-- Truck 2 -->
+    <article class="truck-card reveal">
+      <div class="truck-img">
+        <span class="truck-badge live">Live · mobile.de</span>
+        <svg class="tsvg" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+          <defs><linearGradient id="t2bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a2d33"/><stop offset="1" stop-color="#0e1115"/></linearGradient></defs>
+          <rect width="400" height="300" fill="url(#t2bg)"/>
+          <ellipse cx="200" cy="210" rx="200" ry="60" fill="#88a14e" opacity="0.06"/>
+          <rect y="225" width="400" height="75" fill="#0b0d10"/>
+          <g transform="translate(40,80)">
+            <!-- tipper container tilted -->
+            <path d="M125 30 L320 50 L320 130 L125 130 Z" fill="#1c2129" stroke="#2a323f" stroke-width="2"/>
+            <path d="M138 44 L308 62 L308 118 L138 118 Z" fill="#13171c"/>
+            <path d="M20 30 L100 30 Q120 30 120 55 L120 150 L20 150 Z" fill="#5d6f8c"/>
+            <path d="M34 46 L100 46 L100 88 L34 88 Z" fill="#0a0b0d" opacity="0.8"/>
+            <rect x="20" y="112" width="300" height="6" fill="#88a14e"/>
+            <circle cx="58" cy="158" r="25" fill="#0a0b0d" stroke="#2a323f" stroke-width="4"/><circle cx="58" cy="158" r="9" fill="#1c2129"/>
+            <circle cx="225" cy="158" r="25" fill="#0a0b0d" stroke="#2a323f" stroke-width="4"/><circle cx="225" cy="158" r="9" fill="#1c2129"/>
+            <circle cx="288" cy="158" r="25" fill="#0a0b0d" stroke="#2a323f" stroke-width="4"/><circle cx="288" cy="158" r="9" fill="#1c2129"/>
+            <ellipse cx="22" cy="128" rx="14" ry="7" fill="#a9bcd9" opacity="0.6"/>
+          </g>
+        </svg>
+        <img style="display:none" alt="MAN TGA 26.440">
+      </div>
+      <div class="truck-body">
+        <div class="truck-brand">MAN · Absetzkipper</div>
+        <h3>TGA 26.440 6x4 Blatt/Blatt Pritarder 13t-Achsen</h3>
+        <div class="truck-specs">
+          <div class="spec"><span class="k">Erstzulassung</span><span class="v">08 / 2007</span></div>
+          <div class="spec"><span class="k">Laufleistung</span><span class="v">145.000 km</span></div>
+          <div class="spec"><span class="k">Leistung</span><span class="v">324 kW / 441 PS</span></div>
+          <div class="spec"><span class="k">Zul. Gesamt</span><span class="v">bis 26.000 kg</span></div>
+        </div>
+        <div class="truck-foot">
+          <div class="truck-price">
+            <div class="p-net">22.750 €</div>
+            <div class="p-label">Netto · MwSt. ausweisbar</div>
+            <div class="p-gross">27.072 € brutto</div>
+          </div>
+          <a class="truck-link" href="#" aria-label="Details"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M7 17L17 7M17 7H8M17 7v9"/></svg></a>
+        </div>
+      </div>
+    </article>
+
+    <!-- Truck 3 -->
+    <article class="truck-card reveal">
+      <div class="truck-img">
+        <span class="truck-badge live">Live · mobile.de</span>
+        <svg class="tsvg" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+          <defs><linearGradient id="t3bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#252e3c"/><stop offset="1" stop-color="#0e1115"/></linearGradient></defs>
+          <rect width="400" height="300" fill="url(#t3bg)"/>
+          <ellipse cx="210" cy="210" rx="195" ry="60" fill="#a9bcd9" opacity="0.06"/>
+          <rect y="225" width="400" height="75" fill="#0b0d10"/>
+          <g transform="translate(40,86)">
+            <!-- box body (kühlkoffer) -->
+            <rect x="118" y="18" width="205" height="125" rx="4" fill="#e8edf2"/>
+            <rect x="118" y="18" width="205" height="125" rx="4" fill="none" stroke="#2a323f" stroke-width="2"/>
+            <rect x="118" y="18" width="205" height="22" fill="#5d6f8c"/>
+            <line x1="220" y1="40" x2="220" y2="143" stroke="#c2ccd6" stroke-width="2"/>
+            <rect x="135" y="55" width="70" height="70" fill="none" stroke="#c2ccd6" stroke-width="2"/>
+            <path d="M20 18 L100 18 Q118 18 118 42 L118 143 L20 143 Z" fill="#5d6f8c"/>
+            <path d="M34 34 L100 34 L100 76 L34 76 Z" fill="#0a0b0d" opacity="0.8"/>
+            <rect x="20" y="125" width="303" height="6" fill="#88a14e"/>
+            <circle cx="58" cy="151" r="24" fill="#0a0b0d" stroke="#2a323f" stroke-width="4"/><circle cx="58" cy="151" r="9" fill="#1c2129"/>
+            <circle cx="240" cy="151" r="24" fill="#0a0b0d" stroke="#2a323f" stroke-width="4"/><circle cx="240" cy="151" r="9" fill="#1c2129"/>
+            <circle cx="298" cy="151" r="24" fill="#0a0b0d" stroke="#2a323f" stroke-width="4"/><circle cx="298" cy="151" r="9" fill="#1c2129"/>
+            <ellipse cx="22" cy="120" rx="14" ry="7" fill="#a9bcd9" opacity="0.6"/>
+          </g>
+        </svg>
+        <img style="display:none" alt="MAN TGM 15.250 Kühlkoffer">
+      </div>
+      <div class="truck-body">
+        <div class="truck-brand">MAN · Kühlkoffer</div>
+        <h3>TGM 15.250 Kühlkoffer ThermoKing TS300 Trennwand</h3>
+        <div class="truck-specs">
+          <div class="spec"><span class="k">Erstzulassung</span><span class="v">06 / 2009</span></div>
+          <div class="spec"><span class="k">Laufleistung</span><span class="v">430.000 km</span></div>
+          <div class="spec"><span class="k">Leistung</span><span class="v">184 kW / 250 PS</span></div>
+          <div class="spec"><span class="k">Zul. Gesamt</span><span class="v">bis 15.000 kg</span></div>
+        </div>
+        <div class="truck-foot">
+          <div class="truck-price">
+            <div class="p-net">12.750 €</div>
+            <div class="p-label">Netto · MwSt. ausweisbar</div>
+            <div class="p-gross">15.172 € brutto</div>
+          </div>
+          <a class="truck-link" href="#" aria-label="Details"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M7 17L17 7M17 7H8M17 7v9"/></svg></a>
+        </div>
+      </div>
+    </article>
+  </div>
+
+  <div class="offers-cta reveal">
+    <a href="https://home.mobile.de/LKW-NTZANIS" class="btn btn-primary">
+      Alle Fahrzeuge ansehen
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+    </a>
+  </div>
+</section>
+
+<!-- ============ TRUCK TYPES ERKLÄRT ============ -->
+<section class="types section" id="typen">
+  <div class="section-head reveal">
+    <div>
+      <span class="section-tag">Fahrzeugtypen erklärt</span>
+      <h2 style="margin-top:1.2rem">Welcher LKW passt zu <em>Ihrem Einsatz?</em></h2>
+    </div>
+    <p class="sub">Vom Baustellen-Kipper bis zum temperaturgeführten Transport — wir erklären, welcher Aufbau wofür gemacht ist.</p>
+  </div>
+  <div class="types-grid">
+
+    <!-- Absetzkipper -->
+    <article class="type-card reveal">
+      <div class="type-ico">
+        <svg viewBox="0 0 48 48" fill="none" stroke="#a9bcd9" stroke-width="2" stroke-linejoin="round">
+          <path d="M6 30h10l4-12h14l4 12h-4"/><path d="M20 18l-2 12"/>
+          <circle cx="14" cy="34" r="4"/><circle cx="34" cy="34" r="4"/>
+          <path d="M30 18l8-4" stroke="#88a14e"/>
+        </svg>
+      </div>
+      <div>
+        <h4><span>Bau &amp; Entsorgung</span>Absetzkipper</h4>
+        <p>Wechselbehälter-System für Mulden und Container. Ideal für Baustellen, Schrott und Entsorgung — schnelles Absetzen und Aufnehmen per Hydraulik.</p>
+        <div class="type-tags"><span>Bis 26 t</span><span>Hydraulik</span><span>Container</span></div>
+      </div>
+    </article>
+
+    <!-- Kühlkoffer -->
+    <article class="type-card reveal">
+      <div class="type-ico">
+        <svg viewBox="0 0 48 48" fill="none" stroke="#a9bcd9" stroke-width="2" stroke-linejoin="round">
+          <rect x="6" y="14" width="26" height="20" rx="1"/><path d="M32 20h6l4 6v8h-10z"/>
+          <circle cx="14" cy="37" r="3.5"/><circle cx="36" cy="37" r="3.5"/>
+          <path d="M13 20l6 6M19 20l-6 6" stroke="#88a14e"/>
+        </svg>
+      </div>
+      <div>
+        <h4><span>Lebensmittel &amp; Pharma</span>Kühlkoffer</h4>
+        <p>Isolierter Aufbau mit Kühlaggregat (z. B. ThermoKing). Für temperaturgeführte Ware — Lebensmittel, Pharma, Frische. Optional mit Trennwand für Mehrzonen.</p>
+        <div class="type-tags"><span>Temperaturgeführt</span><span>ThermoKing</span><span>Trennwand</span></div>
+      </div>
+    </article>
+
+    <!-- Getränkewagen -->
+    <article class="type-card reveal">
+      <div class="type-ico">
+        <svg viewBox="0 0 48 48" fill="none" stroke="#a9bcd9" stroke-width="2" stroke-linejoin="round">
+          <rect x="6" y="16" width="28" height="18" rx="1"/><path d="M34 22h5l3 5v7h-8z"/>
+          <circle cx="14" cy="37" r="3.5"/><circle cx="37" cy="37" r="3.5"/>
+          <path d="M12 16v18M20 16v18M28 16v18" stroke="#88a14e"/>
+        </svg>
+      </div>
+      <div>
+        <h4><span>Distribution &amp; Handel</span>Getränkewagen</h4>
+        <p>Offener oder geschlossener Aufbau mit Lenk-Lift-Achse und Retarder für City-Logistik. Schneller Be- und Entladevorgang seitlich — perfekt für Getränke- und Stückgut-Touren.</p>
+        <div class="type-tags"><span>Lenk-Lift</span><span>Retarder</span><span>Seitenladung</span></div>
+      </div>
+    </article>
+
+    <!-- Sattelzug / Auflieger -->
+    <article class="type-card reveal">
+      <div class="type-ico">
+        <svg viewBox="0 0 48 48" fill="none" stroke="#a9bcd9" stroke-width="2" stroke-linejoin="round">
+          <path d="M4 16h6v18H4z"/><rect x="12" y="18" width="30" height="16" rx="1"/>
+          <circle cx="8" cy="37" r="3"/><circle cx="20" cy="37" r="3"/><circle cx="36" cy="37" r="3"/>
+          <path d="M10 25h2" stroke="#88a14e"/>
+        </svg>
+      </div>
+      <div>
+        <h4><span>Fernverkehr &amp; Logistik</span>Sattelzug &amp; Auflieger</h4>
+        <p>Zugmaschine plus Auflieger für maximale Nutzlast im Fernverkehr. Hohe Reichweite, niedrige Kosten pro Tonne — das Rückgrat der Langstrecken-Logistik.</p>
+        <div class="type-tags"><span>Fernverkehr</span><span>Max. Nutzlast</span><span>Auflieger</span></div>
+      </div>
+    </article>
+
+  </div>
+</section>
+
+<!-- ============ SYNC / MOBILE.DE ============ -->
+<section class="sync section" id="ankauf">
+  <div class="sync-wrap">
+    <div class="reveal">
+      <span class="section-tag">Immer aktuell</span>
+      <h2>Direkt mit <em>mobile.de</em> verbunden</h2>
+      <p>Unser kompletter Fahrzeugbestand wird automatisch mit mobile.de synchronisiert. Verkaufte oder entfernte Inserate verschwinden in Echtzeit — Sie sehen immer nur, was wirklich verfügbar ist.</p>
+      <ul class="sync-list">
+        <li>
+          <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M21 12a9 9 0 11-3-6.7M21 4v5h-5"/></svg></span>
+          <div><b>Automatische Synchronisation</b><span>Neue Inserate erscheinen ohne manuelle Pflege auf der Webseite.</span></div>
+        </li>
+        <li>
+          <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6"/></svg></span>
+          <div><b>Gelöscht heißt gelöscht</b><span>Wird ein Inserat auf mobile.de entfernt, verschwindet es auch hier — sofort.</span></div>
+        </li>
+        <li>
+          <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M12 2l3 7h7l-5.5 4 2 7L12 16l-6.5 4 2-7L2 9h7z"/></svg></span>
+          <div><b>Alle Kerndaten gespiegelt</b><span>Preis, Laufleistung, Erstzulassung & Leistung immer aktuell übernommen.</span></div>
+        </li>
+      </ul>
+    </div>
+    <div class="sync-visual reveal">
+      <div class="sync-row ok"><span class="dot"></span><div class="info"><b>Mercedes-Benz Actros 2543</b><small>EZ 12/2017 · 460.000 km</small></div><span class="tag">Online</span></div>
+      <div class="sync-row ok"><span class="dot"></span><div class="info"><b>MAN TGA 26.440 6x4</b><small>EZ 08/2007 · 145.000 km</small></div><span class="tag">Online</span></div>
+      <div class="sync-row ok"><span class="dot"></span><div class="info"><b>MAN TGM 15.250 Kühlkoffer</b><small>EZ 06/2009 · 430.000 km</small></div><span class="tag">Online</span></div>
+      <div class="sync-row del"><span class="dot"></span><div class="info"><b>MAN 18.280 Müllwagen</b><small>verkauft · entfernt</small></div><span class="tag">Offline</span></div>
+      <div class="sync-flow">
+        <span class="node">mobile.de</span>
+        <span class="arrow"></span>
+        <span class="node" style="color:var(--olive-bright)">datatrucks.de</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ WHY ============ -->
+<section class="section" id="warum">
+  <div class="section-head reveal">
+    <div>
+      <span class="section-tag">Warum DATA Trucks</span>
+      <h2 style="margin-top:1.2rem">Vertrauen, das <em>trägt</em></h2>
+    </div>
+    <p class="sub">Über Jahre gewachsene Expertise im An- und Verkauf von Nutzfahrzeugen.</p>
+  </div>
+  <div class="why-grid">
+    <div class="why-card reveal"><div class="wn">01</div><h4>Geprüfte Qualität</h4><p>Jedes Fahrzeug wird vor dem Verkauf technisch dokumentiert und ehrlich beschrieben.</p></div>
+    <div class="why-card reveal"><div class="wn">02</div><h4>Fairer Ankauf</h4><p>Sie verkaufen Ihren LKW? Schnelle Bewertung, transparentes Angebot, sofortige Abwicklung.</p></div>
+    <div class="why-card reveal"><div class="wn">03</div><h4>Branchen-Know-how</h4><p>Echte Erfahrung mit MAN, Mercedes-Benz & Co. — wir kennen die Fahrzeuge, die wir verkaufen.</p></div>
+    <div class="why-card reveal"><div class="wn">04</div><h4>Immer verfügbar</h4><p>Live-Bestand, klare Daten, schnelle Reaktion. Kein Suchen, kein veraltetes Inserat.</p></div>
+  </div>
+</section>
+
+<!-- ============ CTA BANNER ============ -->
+<section class="cta-banner" id="kontakt">
+  <h2 class="reveal">Bereit für Ihren <em>nächsten LKW?</em></h2>
+  <p class="reveal">Ob Kauf oder Verkauf — sprechen Sie mit uns. Wir finden das passende Nutzfahrzeug oder machen Ihnen ein faires Angebot.</p>
+  <div class="hero-actions reveal">
+    <a href="tel:+49" class="btn btn-primary">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.9v3a2 2 0 01-2.2 2 19.8 19.8 0 01-8.6-3 19.5 19.5 0 01-6-6 19.8 19.8 0 01-3-8.6A2 2 0 014.1 2h3a2 2 0 012 1.7l.7 3a2 2 0 01-.5 1.9L8 10a16 16 0 006 6l1.4-1.3a2 2 0 011.9-.5l3 .7a2 2 0 011.7 2z"/></svg>
+      Jetzt anrufen
+    </a>
+    <a href="https://home.mobile.de/LKW-NTZANIS" class="btn btn-ghost">Alle Angebote</a>
+  </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer>
+  <div class="foot-grid">
+    <div class="foot-brand">
+      <a href="#top" class="logo">
+        <span class="logo-mark">
+          <svg viewBox="0 0 100 100" fill="none">
+            <path d="M50 12 L88 78 L12 78 Z" fill="url(#tri)"/>
+            <path d="M50 30 L72 70 L28 70 Z" fill="#111316"/>
+            <circle cx="50" cy="58" r="9" fill="#a9bcd9"/>
+            <rect x="14" y="84" width="72" height="6" rx="1" fill="#88a14e"/>
+          </svg>
+        </span>
+        <span class="logo-txt"><b>DATA <span>Trucks</span></b><small>An- &amp; Verkauf von Nutzfahrzeugen</small></span>
+      </a>
+      <p>Ihr Partner für geprüfte Nutzfahrzeuge über 7,5 t. An- und Verkauf von Kippern, Kühlkoffern, Sattelzügen und Spezialfahrzeugen.</p>
+    </div>
+    <div class="foot-col">
+      <h5>Navigation</h5>
+      <ul>
+        <li><a href="#fahrzeuge">Fahrzeuge</a></li>
+        <li><a href="#ankauf">Ankauf</a></li>
+        <li><a href="#warum">Warum wir</a></li>
+        <li><a href="https://home.mobile.de/LKW-NTZANIS">mobile.de Bestand</a></li>
+      </ul>
+    </div>
+    <div class="foot-col">
+      <h5>Fahrzeugtypen</h5>
+      <ul>
+        <li>Absetzkipper</li>
+        <li>Kühlkoffer</li>
+        <li>Getränkewagen</li>
+        <li>Auflieger</li>
+      </ul>
+    </div>
+    <div class="foot-col">
+      <h5>Kontakt</h5>
+      <ul>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg> DE-47829 Krefeld</li>
+        <li><a href="tel:+49"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M22 16.9v3a2 2 0 01-2.2 2 19.8 19.8 0 01-8.6-3 19.5 19.5 0 01-6-6 19.8 19.8 0 01-3-8.6A2 2 0 014.1 2h3a2 2 0 012 1.7l.7 3a2 2 0 01-.5 1.9L8 10a16 16 0 006 6l1.4-1.3a2 2 0 011.9-.5l3 .7a2 2 0 011.7 2z"/></svg> Telefon auf Anfrage</a></li>
+        <li><a href="#"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M4 4h16v16H4z"/><path d="M22 6l-10 7L2 6"/></svg> info@datatrucks.de</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="foot-bottom">
+    <small>© 2025 DATA Trucks GmbH — Alle Rechte vorbehalten. Mockup-Vorschau.</small>
+    <div class="legal">
+      <a href="#">Impressum</a><a href="#">Datenschutz</a><a href="#">AGB</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+// Header scroll state
+const header=document.getElementById('header');
+addEventListener('scroll',()=>header.classList.toggle('scrolled',scrollY>40));
+// Mobile menu
+const burger=document.getElementById('burger'),nav=document.getElementById('nav');
+burger.addEventListener('click',()=>{nav.classList.toggle('open');burger.classList.toggle('active')});
+nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>nav.classList.remove('open')));
+// Reveal on scroll
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll('.reveal').forEach((el,i)=>{el.style.transitionDelay=(i%3*0.08)+'s';io.observe(el)});
+// Animated counters (Elementor Counter-Widget Pendant)
+const cio=new IntersectionObserver(es=>es.forEach(e=>{
+  if(!e.isIntersecting)return;
+  const el=e.target,end=+el.dataset.count,suf=el.dataset.suffix||'';
+  let t0=null;const dur=1600;
+  const step=ts=>{if(!t0)t0=ts;const p=Math.min((ts-t0)/dur,1);
+    el.textContent=Math.floor((1-Math.pow(1-p,3))*end).toLocaleString('de-DE')+suf;
+    if(p<1)requestAnimationFrame(step);};
+  requestAnimationFrame(step);cio.unobserve(el);
+}),{threshold:.5});
+document.querySelectorAll('[data-count]').forEach(el=>cio.observe(el));
+
+</script>
+</body>
+</html>
